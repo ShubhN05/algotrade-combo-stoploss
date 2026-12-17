@@ -1,0 +1,8 @@
+:root {
+  color-scheme: dark;
+  --bar: #161618; --bar-text: #e8ecf3; --bar-muted: #919bae;
+  --bg: #0e0e10; --side: #121214; --surface: #17171a; --surface2: #1d1d21; --hover: #232328;
+  --line: #29292f; --line2: #3a3a42; --text: #ededf0; --muted: #9b9ba6; --faint: #6c6c77;
+  --accent: #d8dbe2; --accent-text: #111114; --green: #4cc38a; --red: #ec6a72; --amber: #dcae55;
+  --shadow: 0 1px 2px #0007, 0 8px 24px #0004;
+}

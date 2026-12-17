@@ -1,0 +1,6 @@
+__DOMAIN__ {
+	reverse_proxy 127.0.0.1:8765
+	request_body {
+		max_size 64KB
+	}
+}

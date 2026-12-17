@@ -1,0 +1,10 @@
+# saved data and secrets never go to GitHub
+data/*
+!data/README.md
+.env
+*.env
+secrets*
+*.db
+__pycache__/
+.pytest_cache/
+.venv/

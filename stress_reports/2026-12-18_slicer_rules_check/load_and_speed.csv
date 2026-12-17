@@ -1,0 +1,11 @@
+﻿Scenario,Result,positions,combos,rules loop median (ms),rules loop 95th percentile (ms),rules loop worst (ms),building the screen data (ms),screen data size (KB),legs,closed,not closed,virtual seconds until all done,first order after (s),last order after (s),most requests in one second (limit 10),most price requests in one second (limit 1),the first 8 combos' orders went out between (s after the price move),combos closed,total seconds,the 9th combo's order went out this many seconds after its price crossed,slowest answer of the screen data (ms),screen data requests slower than 2 s,browsers,requests,requests per second,median (ms),95th percentile (ms),slowest (ms),minutes simulated,"rules loop, first 10 minutes (median ms)","rules loop, last 10 minutes (median ms)",process memory at the end (MB),Python memory growth (MB),database size at the end (KB),alerts saved,activity lines saved
+"40 positions in 20 combos, one price update a second",PASS,40,20,0.3,0.7,0.9,1.7,40,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+200 positions in 100 combos,PASS,200,100,1.6,2.9,3.4,8.3,199,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+500 positions in 250 combos,PASS,500,250,4.2,6.9,8.5,32.3,497,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20 combos of 2 legs hit the stoploss together (no daily limit),PASS,,20,,,,,,40,20,0,307.2,0.6,16.4,7,1,,,,,,,,,,,,,,,,,,,,
+The same with the default daily limit of 20,NOTE,,20,,,,,,40,10,10,306.6,0.6,7.7,7,1,,,,,,,,,,,,,,,,,,,,
+50 combos of 1 leg hit the stoploss together,NOTE,,50,,,,,,50,50,0,306.4,0.6,26.1,7,1,,,,,,,,,,,,,,,,,,,,
+"8 combos hit the stoploss together and a 9th does 3 s later (REAL waiting, about 30 s)",PASS,,,,,,,,,,,,,,,,0.4 and 3.0,9,16.1,0.7,1159,0 of 16,,,,,,,,,,,,,,
+10 browsers each asking for the screen data 30 times,PASS,,,,,,,,,,,,,,,,,,,,,,10,300,343,8,27,511,,,,,,,,
+60 browsers each asking 20 times,PASS,,,,,,,,,,,,,,,,,,,,,,60,1200,792,62,87,1098,,,,,,,,
+"A full trading day, 9:15 to 15:30, with 30 combos and moving prices",PASS,,,,,,,,,,,,,,,,,1,,,,,,,,,,,375,2.24,1.21,89,4.1,68,2,65

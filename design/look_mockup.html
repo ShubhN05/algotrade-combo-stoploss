@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlgoTrade - look mockup (fake data)</title>
+<style>
+:root{--bg:#070b14;--card:#0f1626;--line:#1f2b45;--text:#e6edf7;--dim:#8493ad;--green:#2ee6a0;--red:#ff5470;--cyan:#38d6ff;--amber:#ffc24b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 15% -10%,#14305a55,transparent),radial-gradient(900px 500px at 100% 0,#3b1d5c44,transparent),var(--bg);color:var(--text);font:14px/1.4 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+.num{font-family:Consolas,"Cascadia Mono",monospace;font-variant-numeric:tabular-nums}
+header{display:flex;gap:18px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-size:19px;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;color:var(--dim);padding:7px 13px;border-radius:8px}
+nav button.on{background:#18233b;color:var(--text)}
+button{font:inherit;cursor:pointer}
+.spacer{flex:1}
+.chip{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12px;color:var(--dim)}
+.chip.ok{color:var(--green);border-color:#2ee6a066;box-shadow:0 0 18px #2ee6a033}
+.chip.warn{color:var(--amber);border-color:#ffc24b66}
+.btn{border:1px solid var(--line);background:#16213a;color:var(--text);border-radius:9px;padding:7px 14px}
+.btn.go{background:linear-gradient(90deg,#1297d6,#16b985);border:0;font-weight:600}
+.btn.danger{background:#ff547022;border-color:#ff547088;color:var(--red);font-weight:700}
+main{max-width:1150px;margin:0 auto;padding:20px}
+.top{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px;align-items:stretch}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;min-width:170px}
+.stat small{color:var(--dim);display:block}
+.stat b{font-size:26px}
+.card{background:linear-gradient(180deg,#121b2f,#0d1423);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px;transition:.3s}
+.card.count{border-color:var(--amber);box-shadow:0 0 26px #ffc24b33}
+.card.done{opacity:.6}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.head h3{font-size:16px}
+.pnl{font-size:28px;font-weight:700;margin-left:auto}
+.g{color:var(--green)}.r{color:var(--red)}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+td,th{text-align:right;padding:6px 8px;border-bottom:1px solid #1a2540}
+th{color:var(--dim);font-weight:500;font-size:12px}
+td:first-child,th:first-child{text-align:left}
+.tag{font-size:11px;padding:1px 7px;border-radius:5px;margin-right:8px}
+.SELL{background:#ff547026;color:var(--red)}.BUY{background:#2ee6a026;color:var(--green)}
+.bar{height:9px;border-radius:9px;background:linear-gradient(90deg,#ff547066,#1b2742 40%,#1b2742 60%,#2ee6a066);position:relative;margin:14px 0 6px}
+.bar i{position:absolute;top:-4px;width:5px;height:17px;border-radius:4px;background:#fff;box-shadow:0 0 12px #fff;transition:left .6s}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}
+.ctl{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
+label{font-size:11px;color:var(--dim);display:block}
+input,select{background:#0a1120;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 10px;width:112px;font:inherit}
+input:focus,select:focus{outline:1px solid var(--cyan)}
+input.dirty{border-color:var(--amber)}
+.dots{letter-spacing:4px;color:var(--amber);font-size:17px;min-width:60px}
+.hidden{display:none}
+.empty{color:var(--dim);padding:8px 0}
+#toast{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:8px;z-index:5}
+#toast div{background:#16213a;border:1px solid var(--cyan);border-radius:10px;padding:11px 16px;max-width:360px}
+.demo{background:#ffc24b1a;color:var(--amber);text-align:center;padding:5px;font-size:12px}
+.form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+@media(max-width:600px){.pnl{margin-left:0;width:100%}td,th{padding:5px 3px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="demo">LOOK MOCKUP ONLY. Fake prices, no Zerodha connection, nothing here places an order.</div>
+<header>
+  <div class="logo">⚡ AlgoTrade</div>
+  <nav>
+    <button class="on" data-t="dash">Dashboard</button>
+    <button data-t="order">New order</button>
+    <button data-t="book">Orders &amp; trades</button>
+    <button data-t="log">Activity</button>
+  </nav>
+  <div class="spacer"></div>
+  <span class="chip ok">● PROTECTED</span>
+  <span class="chip warn">PRACTICE</span>
+  <button class="btn" id="pause">Pause prices</button>
+  <button class="btn danger" id="exitall">EXIT ALL</button>
+</header>
+<main>
+  <section id="dash">
+    <div class="top">
+      <div class="stat"><small>Total P&amp;L</small><b class="num" id="total">0</b></div>
+      <div class="stat"><small>Active rules</small><b class="num" id="active">0</b></div>
+      <div class="stat"><small>Unprotected legs</small><b class="num" id="unp">0</b></div>
+    </div>
+    <div id="cards"></div>
+    <div class="card" id="loose"></div>
+  </section>
+  <section id="order" class="hidden"><div class="card"><div class="head"><h3>New order</h3></div>
+    <div class="ctl">
+      <div><label>Index</label><select><option>NIFTY</option><option>BANKNIFTY</option><option>SENSEX</option></select></div>
+      <div><label>Expiry</label><select><option>Next weekly</option><option>Monthly</option></select></div>
+      <div><label>Strike</label><input value="25000"></div>
+      <div><label>Type</label><select><option>CE</option><option>PE</option></select></div>
+      <div><label>Side</label><select><option>SELL</option><option>BUY</option></select></div>
+      <div><label>Lots</label><input value="1"></div>
+      <div><label>Product</label><select><option>NRML</option><option>MIS</option></select></div>
+      <div><label>Order</label><select><option>Market</option><option>Limit</option></select></div>
+      <div><label>Add to group</label><select><option>New group</option><option>Group A</option><option>None</option></select></div>
+      <button class="btn go" onclick="toast('Mockup: the real site shows a confirmation screen here.')">Add to basket</button>
+    </div></div></section>
+  <section id="book" class="hidden"><div class="card"><div class="head"><h3>Orders &amp; trades</h3></div><table id="trades"><tr><th>Time</th><th>Order</th><th>Status</th></tr></table></div></section>
+  <section id="log" class="hidden"><div class="card"><div class="head"><h3>Activity</h3></div><table id="logt"><tr><th>Time</th><th>What happened</th></tr></table></div></section>
+</main>
+<div id="toast"></div>
+<script>
+const Q=65;
+const leg=(n,side,entry,ltp)=>({n,side,entry,ltp,qty:Q,open:true,pick:false});
+let rules=[
+ {name:"Group A",legs:[leg("25000 CE","SELL",182,196),leg("25200 CE","SELL",96,104),leg("24800 PE","SELL",141,128)],sl:-5000,tp:8000,ticks:3,c:0,booked:0,state:"on"},
+ {name:"Single leg",legs:[leg("24000 PE","SELL",62,53)],sl:-2000,tp:3000,ticks:2,c:0,booked:0,state:"on"}
+];
+let loose=[leg("25500 CE","BUY",41,38),leg("24500 PE","BUY",74,77)];
+let running=true,groupNo=1;
+const $=id=>document.getElementById(id);
+const lp=l=>(l.ltp-l.entry)*l.qty*(l.side=="SELL"?-1:1);
+const pnl=r=>r.booked+r.legs.filter(l=>l.open).reduce((s,l)=>s+lp(l),0);
+const f=v=>(v>0?"+":v<0?"−":"")+Math.abs(Math.round(v)).toLocaleString("en-IN");
+const cls=v=>v>=0?"g":"r";
+const now=()=>new Date().toLocaleTimeString("en-IN",{hour12:false});
+function toast(m){const d=document.createElement("div");d.textContent=m;$("toast").appendChild(d);setTimeout(()=>d.remove(),4500)}
+function log(m){const r=$("logt").insertRow(1);r.insertCell().textContent=now();r.insertCell().textContent=m}
+function trade(m){const r=$("trades").insertRow(1);[now(),m,"COMPLETE (fake)"].forEach(x=>r.insertCell().textContent=x)}
+const row=(l,extra="")=>`<tr><td>${extra}<span class="tag ${l.side}">${l.side}</span>${l.n}</td><td class="num">${l.open?l.qty:0}</td><td class="num">${l.entry.toFixed(2)}</td><td class="num">${l.ltp.toFixed(2)}</td><td class="num ${cls(lp(l))}">${l.open?f(lp(l)):"closed"}</td></tr>`;
+const thead='<tr><th>Leg</th><th>Qty</th><th>Entry</th><th>Price</th><th>P&amp;L</th></tr>';
+function build(){
+  $("cards").innerHTML=rules.map((r,i)=>`<div class="card" id="c${i}">
+    <div class="head"><h3>${r.name}</h3><span class="chip" id="s${i}"></span><span class="pnl num" id="p${i}"></span></div>
+    <table id="t${i}"></table>
+    <div class="bar"><i id="m${i}"></i></div>
+    <div class="ends num"><span id="a${i}"></span><span id="b${i}"></span></div>
+    <div class="ctl">
+      <div><label>Stoploss ₹</label><input class="num" id="sl${i}" value="${r.sl}"></div>
+      <div><label>Take profit ₹</label><input class="num" id="tp${i}" value="${r.tp}"></div>
+      <div><label>Ticks</label><input class="num" id="tk${i}" value="${r.ticks}"></div>
+      <button class="btn go" onclick="applyRule(${i})">Apply</button>
+      <button class="btn" onclick="togglePause(${i})">Pause / resume</button>
+      <button class="btn danger" onclick="exitRule(${i},'manual exit')">Exit</button>
+      <div class="spacer"></div><div><label>Ticks counted</label><div class="dots" id="d${i}"></div></div>
+    </div></div>`).join("");
+  rules.forEach((r,i)=>["sl","tp","tk"].forEach(k=>$(k+i).oninput=e=>e.target.classList.add("dirty")));
+  drawLoose();paint();
+}
+function drawLoose(){
+  $("loose").innerHTML=`<div class="head"><h3>Unprotected positions</h3><span class="chip warn">no stoploss</span><div class="spacer"></div><button class="btn go" onclick="makeGroup()">Protect selected</button></div>`+
+  (loose.length?`<table>${thead}${loose.map((l,i)=>row(l,`<input type="checkbox" style="width:auto;margin-right:8px" ${l.pick?"checked":""} onchange="loose[${i}].pick=this.checked"> `)).join("")}</table>`:'<div class="empty">Every position has a rule.</div>');
+}
+function paint(){
+  rules.forEach((r,i)=>{
+    const v=pnl(r);$("p"+i).textContent=f(v);$("p"+i).className="pnl num "+cls(v);
+    $("t"+i).innerHTML=thead+r.legs.map(l=>row(l)).join("");
+    const lo=r.sl??-10000,hi=r.tp??10000;
+    $("m"+i).style.left=Math.max(0,Math.min(99,(v-lo)/(hi-lo)*100))+"%";
+    $("a"+i).textContent=r.sl==null?"no stoploss":"SL "+f(r.sl)+"  (room "+f(v-r.sl)+")";
+    $("b"+i).textContent=r.tp==null?"no target":"TP "+f(r.tp);
+    $("d"+i).textContent=r.ticks<=10?"●".repeat(Math.min(r.c,r.ticks))+"○".repeat(Math.max(0,r.ticks-r.c)):r.c+" / "+r.ticks;
+    const s=$("s"+i);s.textContent=r.state=="done"?"CLOSED":r.state=="paused"?"PAUSED":r.c?"COUNTING":"● WATCHING";
+    s.className="chip "+(r.state=="on"?(r.c?"warn":"ok"):r.state=="paused"?"warn":"");
+    $("c"+i).className="card "+(r.state=="done"?"done":r.c?"count":"");
+  });
+  const t=rules.reduce((s,r)=>s+pnl(r),0)+loose.reduce((s,l)=>s+lp(l),0);
+  $("total").textContent=f(t);$("total").className="num "+cls(t);
+  $("active").textContent=rules.filter(r=>r.state=="on").length;
+  $("unp").textContent=loose.length;
+}
+function exitRule(i,why){
+  const r=rules[i];if(r.state=="done")return;
+  const v=pnl(r);
+  [...r.legs].sort((a,b)=>(a.side=="SELL"?0:1)-(b.side=="SELL"?0:1)).forEach(l=>{if(l.open){trade((l.side=="SELL"?"BUY ":"SELL ")+l.qty+" "+l.n+" @ "+l.ltp.toFixed(2));l.open=false}});
+  r.booked=v;r.state="done";r.c=0;
+  const m=r.name+" exited ("+why+") at "+f(v);toast(m);log(m);paint();
+}
+function applyRule(i){
+  const r=rules[i];if(r.state=="done")return;
+  const num=k=>{const s=$(k+i).value.trim().replace(/,/g,"");return s===""?null:Number(s)};
+  const sl=num("sl"),tp=num("tp"),tk=num("tk");
+  if([sl,tp].some(Number.isNaN)||!Number.isInteger(tk)||tk<1||tk>100)return toast("Check the numbers. Ticks must be 1 to 100.");
+  if(sl!=null&&tp!=null&&sl>=tp)return toast("Stoploss must be lower than take profit.");
+  const v=pnl(r),crossed=(sl!=null&&v<=sl)||(tp!=null&&v>=tp);
+  if(crossed&&!confirm("This level is already crossed. It will exit NOW. Continue?"))return;
+  Object.assign(r,{sl,tp,ticks:tk,c:0});["sl","tp","tk"].forEach(k=>$(k+i).classList.remove("dirty"));
+  log(r.name+" changed: SL "+(sl??"none")+", TP "+(tp??"none")+", ticks "+tk);
+  if(crossed)exitRule(i,"new level already crossed");else{toast(r.name+" updated.");paint()}
+}
+function togglePause(i){const r=rules[i];if(r.state=="done")return;r.state=r.state=="on"?"paused":"on";r.c=0;log(r.name+" "+(r.state=="on"?"resumed":"paused"));paint()}
+function makeGroup(){
+  const sel=loose.filter(l=>l.pick);if(!sel.length)return toast("Tick the legs you want to protect.");
+  loose=loose.filter(l=>!l.pick);
+  const name=sel.length>1?"Group "+String.fromCharCode(65+groupNo++):"Single leg "+sel[0].n;
+  rules.push({name,legs:sel,sl:null,tp:null,ticks:3,c:0,booked:0,state:"on"});log(name+" created");build();
+}
+$("pause").onclick=()=>{running=!running;$("pause").textContent=running?"Pause prices":"Resume prices"};
+$("exitall").onclick=()=>{
+  if(!confirm("Exit ALL positions?"))return;
+  rules.forEach((r,i)=>exitRule(i,"EXIT ALL"));
+  loose.forEach(l=>trade((l.side=="SELL"?"BUY ":"SELL ")+l.qty+" "+l.n+" @ "+l.ltp.toFixed(2)));loose=[];drawLoose();paint();
+};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x==b));
+  ["dash","order","book","log"].forEach(s=>$(s).classList.toggle("hidden",s!=b.dataset.t));
+});
+setInterval(()=>{
+  if(!running)return;
+  const move=l=>{if(l.open)l.ltp=Math.max(1,Math.round((l.ltp+(Math.random()-.5)*5)*20)/20)};
+  loose.forEach(move);
+  rules.forEach((r,i)=>{
+    r.legs.forEach(move);
+    if(r.state!="on")return;
+    const v=pnl(r),hitS=r.sl!=null&&v<=r.sl,hitT=r.tp!=null&&v>=r.tp;
+    r.c=hitS||hitT?r.c+1:0;
+    if(r.c>=r.ticks)exitRule(i,hitS?"stoploss":"take profit");
+  });
+  paint();
+},1100);
+build();log("Demo started");
+</script>
+</body>
+</html>

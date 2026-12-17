@@ -1,0 +1,69 @@
+.shell { display: flex; flex-direction: column; min-height: 100vh; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding: 10px 22px; background: var(--bar); color: var(--bar-text); }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+.ticker { flex: 1 1 330px; min-width: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 22px; }
+.quote { white-space: nowrap; }
+.quote small { color: var(--bar-muted); font-size: 12px; margin-right: 7px; }
+.quote b { font-weight: 600; margin-right: 6px; }
+.quote span { font-size: 12px; }
+.ticker .up { color: #5fd7a0; }
+.ticker .down { color: #ff8a98; }
+.ticker .muted { color: var(--bar-muted); }
+.who { display: flex; align-items: center; gap: 10px; color: var(--bar-muted); font-size: 12px; }
+/* the price label sits on the dark bar */
+.topbar .feed { color: #fff; background: #ffffff26; }
+.topbar .feed.green { color: #fff; background: #11734f; }
+.topbar .feed.amber { color: #fff; background: #96650a; }
+.topbar .feed.red { color: #fff; background: #c0243a; }
+.who .btn { background: transparent; border-color: #ffffff40; color: var(--bar-text); }
+
+.tabbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+nav a { display: flex; align-items: center; gap: 7px; padding: 12px 12px 9px; white-space: nowrap; color: var(--muted); font-weight: 550; border-bottom: 3px solid transparent; }
+nav a:hover { color: var(--text); }
+nav a.on { color: var(--text); border-bottom-color: var(--accent); }
+nav .count { min-width: 20px; padding: 0 6px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--line); font-size: 11px; text-align: center; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto; padding: 6px 0; }
+.health { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.health::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+.health.good::before { background: var(--green); }
+.health.bad { color: var(--red); font-weight: 600; }
+.health.bad::before { background: var(--red); }
+
+.banner { padding: 9px 22px; background: var(--red); color: #fff; font-weight: 600; }
+main { width: 100%; max-width: 1240px; margin: 0 auto; padding: 18px 22px; flex: 1; }
+.mode { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 10px 22px 16px; font-size: 12px; color: var(--faint); }
+.mode-name { color: var(--amber); font-weight: 600; }
+
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 18px; }
+.page-head p { color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.row.end { align-items: flex-end; }
+.spacer { flex: 1; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.toasts { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 20; }
+
+@media (max-width: 760px) {
+  .topbar { padding: 10px 12px; gap: 6px 12px; }
+  .brand { margin-right: auto; }
+  .ticker { order: 3; flex: 1 1 100%; justify-content: flex-start; gap: 4px 14px; font-size: 12.5px; }
+  .who span { display: none; }
+  .tabbar { position: static; padding: 0 6px; }
+  nav { flex-wrap: wrap; }                     /* every tab stays in sight */
+  nav a { padding: 10px 8px 7px; }
+  .actions { margin-left: 0; width: 100%; justify-content: flex-end; }
+  main { padding: 12px 10px; }
+}
+
+.banner.warn { background: color-mix(in srgb, var(--amber) 16%, var(--bg)); color: var(--amber); border-bottom: 1px solid var(--amber); }
+
+/* are the prices live, old or missing? */
+.feed { flex: none; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; color: var(--muted); background: var(--surface2); }
+.feed.green { color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); }
+.feed.amber { color: var(--amber); background: color-mix(in srgb, var(--amber) 15%, transparent); }
+.feed.red { color: #fff; background: var(--red); }
+.stale .ticker .quote b, .stale .ticker .quote span, .stale main .num:not(input) { color: var(--faint) !important; }
+.stale .ticker .quote b { text-decoration: line-through; text-decoration-thickness: 1px; }
+.stale main .bar { opacity: .3; filter: grayscale(1); }

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlgoTrade</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" id="theme" href="/themes/light.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+  <div id="auth" class="hidden"></div>
+  <div id="shell" class="shell hidden">
+    <header class="topbar">
+      <a class="brand" href="#positions"><img src="/assets/logo.svg" alt="" width="26" height="26"><b>AlgoTrade</b></a>
+      <div id="ticker" class="ticker"></div>
+      <span id="feed" class="feed">…</span>
+      <div class="who"><span id="who"></span><button id="logout" class="btn small">Log out</button></div>
+    </header>
+    <div class="tabbar">
+      <nav id="nav"></nav>
+      <div class="actions">
+        <div id="health" class="health">Connecting…</div>
+        <button id="sound" class="btn small" title="Browsers play sound only after a click">Click for alert sound</button>
+        <span id="mode-badge" class="badge amber">…</span>
+      </div>
+    </div>
+    <div id="banner" class="banner hidden" role="alert"></div>
+    <main id="view"></main>
+    <footer class="mode"><span id="mode-name" class="mode-name">…</span><p id="mode-text"></p></footer>
+  </div>
+  <div id="alarm" class="alarm hidden" role="alert"></div>
+  <div id="toasts" class="toasts"></div>
+  <dialog id="dialog" class="dialog"></dialog>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

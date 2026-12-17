@@ -1,0 +1,21 @@
+[Unit]
+Description=AlgoTrade website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=algotrade
+EnvironmentFile=/etc/algotrade/settings
+WorkingDirectory=/opt/algotrade/code
+ExecStart=/opt/algotrade/venv/bin/python run.py --no-browser
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/algotrade
+
+[Install]
+WantedBy=multi-user.target

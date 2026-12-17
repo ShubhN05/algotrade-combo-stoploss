@@ -1,0 +1,18 @@
+﻿Scenario,Lots,Units,Freeze limit (units),Requests to Zerodha for orders,Refused first (too big),Sliced requests,Orders Zerodha made,Virtual seconds to close,Result
+Exit of 1 lot,1,65,1950,1,0,0,1,2.3,PASS
+Exit of 2 lots,2,130,1950,1,0,0,1,2.3,PASS
+Exit of 5 lots,5,325,1950,1,0,0,1,2.3,PASS
+Exit of 10 lots,10,650,1950,1,0,0,1,2.3,PASS
+Exit of 25 lots,25,1625,1950,1,0,0,1,2.3,PASS
+Exit of 30 lots (exactly the limit of one order),30,1950,1950,1,0,0,1,2.3,PASS
+Exit of 31 lots (one lot over the limit: the slicer starts),31,2015,1950,2,1,1,2,2.5,PASS
+Exit of 45 lots,45,2925,1950,2,1,1,2,2.5,PASS
+Exit of 60 lots,60,3900,1950,2,1,1,2,2.5,PASS
+Exit of 100 lots,100,6500,1950,2,1,1,4,2.5,PASS
+Exit of 250 lots,250,16250,1950,2,1,1,9,2.5,PASS
+Exit of 500 lots,500,32500,1950,5,2,3,18,5.3,PASS
+100 lots sold + 100 lots hedge bought,100,6500,1950,4,2,2,8,3.1,PASS
+5 lots sold + 5 lots hedge,5,325,1950,2,0,0,2,2.8,PASS
+Small freeze limit: 100 lots in many slices,100,6500,195,9,3,6,36,10.9,PASS
+"Iron condor, 4 legs of 5 lots",5,325,1950,4,0,0,4,6.0,PASS
+"Iron condor, 4 legs of 40 lots",40,2600,1950,8,4,4,8,5.0,PASS

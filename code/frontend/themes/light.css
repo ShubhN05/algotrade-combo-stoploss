@@ -1,0 +1,9 @@
+/* A theme is only colours. Copy this file to make a new look. */
+:root {
+  color-scheme: light;
+  --bg: #eef1f6; --bar: #13203b; --bar-text: #ffffff; --bar-muted: #aab6cf;
+  --surface: #ffffff; --surface2: #f6f8fb; --hover: #f0f3f9;
+  --line: #dbe1ea; --line2: #bcc6d6; --text: #13203b; --muted: #5a6882; --faint: #8490a6;
+  --accent: #2145c4; --accent-text: #ffffff; --green: #0c7a52; --red: #bd1f34; --amber: #8a5a00;
+  --shadow: 0 1px 2px #101a300d;
+}
